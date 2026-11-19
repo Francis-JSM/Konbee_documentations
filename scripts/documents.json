@@ -1,0 +1,14 @@
+[
+  {"id":"extraction-hld","title":"Extraction Layer High-Level Design","source":"01-extraction-layer/01-extraction-layer-high-level-design.docx","slug":"/content-intelligence/extraction/high-level-design","position":1},
+  {"id":"model-register","title":"Extraction Layer Model Register","source":"01-extraction-layer/02-extraction-layer-model-register.docx","slug":"/content-intelligence/extraction/model-register","position":2},
+  {"id":"feature-specification","title":"Extraction Layer Feature Specification","source":"01-extraction-layer/03-extraction-layer-feature-specification.docx","slug":"/content-intelligence/extraction/feature-specification","position":3},
+  {"id":"vision-pipeline","title":"Vision Pipeline Guide","source":"02-vision-layer/01-vision-pipeline-guide.docx","slug":"/content-intelligence/vision/pipeline-guide","position":1},
+  {"id":"vision-reference","title":"Vision Feature Reference","source":"02-vision-layer/02-vision-feature-reference.docx","slug":"/content-intelligence/vision/feature-reference","position":2},
+  {"id":"vision-calculations","title":"Vision Feature Calculations","source":"02-vision-layer/03-vision-feature-calculations.docx","slug":"/content-intelligence/vision/feature-calculations","position":3},
+  {"id":"vision-proposals","title":"Vision Improvement Proposals","source":"02-vision-layer/04-vision-improvement-proposals.docx","slug":"/content-intelligence/vision/improvement-proposals","position":4},
+  {"id":"audio-guide","title":"Audio 80-Feature Guide","source":"03-audio-layer/01-audio-80-feature-guide.docx","slug":"/content-intelligence/audio/80-feature-guide","position":1},
+  {"id":"metric-registry-complete","title":"Metric Registry v1 — Complete","source":"04-metric-engine/01-metric-registry-v1-complete.docx","slug":"/content-intelligence/metrics/complete-registry","position":1},
+  {"id":"metric-registry-details","title":"Metric Registry v1 — Metric Details","source":"04-metric-engine/02-metric-registry-v1-details.docx","slug":"/content-intelligence/metrics/metric-details","position":2},
+  {"id":"feature-review","title":"Extraction Feature Issues and Improvements","source":"05-reviews-and-improvements/01-extraction-feature-issues-and-improvements.docx","slug":"/content-intelligence/reviews/feature-issues-and-improvements","position":1},
+  {"id":"doritos-feature-review","title":"Konbee Doritos Manual Feature Review","source":"05-reviews-and-improvements/02-konbee-doritos-manual-feature-review.docx","slug":"/content-intelligence/reviews/doritos-manual-feature-review","position":2}
+]

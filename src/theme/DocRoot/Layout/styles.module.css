@@ -1,0 +1,23 @@
+.layout {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+}
+
+.layout > main {
+  max-width: 100%;
+}
+
+.layout > main > div {
+  max-width: var(--ifm-container-width-xl) !important;
+}
+
+.layout :global(.anchor) {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--documentation-nav-height) + 1rem);
+}
+
+.layout :global(.theme-doc-toc-desktop) {
+  top: calc(var(--ifm-navbar-height) + var(--documentation-nav-height) + 1rem);
+  max-height: calc(100vh - var(--ifm-navbar-height) - var(--documentation-nav-height) - 2rem);
+}
