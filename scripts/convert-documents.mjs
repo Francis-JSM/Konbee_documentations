@@ -10,7 +10,9 @@ import sanitizeHtml from 'sanitize-html';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docsRoot = path.join(siteRoot, 'docs', 'content-intelligence');
-const articlesRoot = path.join(siteRoot, 'src', 'data', 'articles');
+const contentRoot = path.join(siteRoot, 'content', 'docs');
+const articlesRoot = path.join(siteRoot, 'data', 'articles');
+const downloadsRoot = path.join(siteRoot, 'public', 'downloads');
 const catalog = JSON.parse(await fs.readFile(new URL('./documents.json', import.meta.url), 'utf8'));
 const wordNamespace = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 const mathNamespace = 'http://schemas.openxmlformats.org/officeDocument/2006/math';
@@ -33,6 +35,11 @@ function escapeHeading(value) {
     if (entities[character]) return entities[character];
     return '\\`*_[]#'.includes(character) ? '\\' + character : character;
   }).join('');
+}
+
+function slugToOutputPath(slug) {
+  const normalized = slug.replace(/^\/+/, '').replace(/\/+$/, '');
+  return path.join(contentRoot, `${normalized}.mdx`);
 }
 
 const plans = [];
@@ -122,37 +129,57 @@ for (const entry of catalog) {
   flushHtml();
 
   const article = {fragments, notes};
-  const filename = path.basename(entry.source).replace(/^\d+-/, '').replace(/\.docx$/i, '.mdx');
-  const outputPath = path.join(path.dirname(sourcePath), filename);
+  const outputPath = slugToOutputPath(entry.slug);
+  const downloadName = `${entry.id}.docx`;
+  const downloadPath = path.join(downloadsRoot, downloadName);
+  const downloadHref = `/downloads/${downloadName}`;
   const page = [
     '---',
     `title: ${JSON.stringify(entry.title)}`,
-    `slug: ${JSON.stringify(entry.slug)}`,
-    `sidebar_position: ${entry.position}`,
-    'toc_min_heading_level: 2',
-    'toc_max_heading_level: 3',
     '---',
     '',
-    "import {NativeDocContent, SourceDocumentNotes, DocxDownload} from '@site/src/components/NativeDocument';",
-    `import article from '@site/src/data/articles/${entry.id}.json';`,
-    `import docxUrl from './${path.basename(sourcePath)}';`,
+    "import {NativeDocContent, SourceDocumentNotes, DocxDownload} from '@/components/NativeDocument';",
+    `import article from '@/data/articles/${entry.id}.json';`,
     '',
     `{/* Source SHA-256: ${createHash('sha256').update(buffer).digest('hex')} */}`,
     '',
     ...lines,
     '<SourceDocumentNotes notes={article.notes} />',
     '',
-    '<DocxDownload href={docxUrl} />',
+    `<DocxDownload href={${JSON.stringify(downloadHref)}} />`,
     '',
   ].join('\n');
-  plans.push({outputPath, page, articlePath: path.join(articlesRoot, `${entry.id}.json`), article});
-  report.push({id: entry.id, source: entry.source, page: path.relative(siteRoot, outputPath).replace(/\\/g, '/'), route: '/docs' + entry.slug, sha256: createHash('sha256').update(buffer).digest('hex'), paragraphs: paragraphs.length, missingParagraphs: missing.length, tables, images: drawings, headings: headingNumber, notes: notes.length, conversionMessages: converted.messages});
+  plans.push({
+    outputPath,
+    page,
+    articlePath: path.join(articlesRoot, `${entry.id}.json`),
+    article,
+    downloadPath,
+    sourceBuffer: buffer,
+  });
+  report.push({
+    id: entry.id,
+    source: entry.source,
+    page: path.relative(siteRoot, outputPath).replace(/\\/g, '/'),
+    route: entry.slug,
+    sha256: createHash('sha256').update(buffer).digest('hex'),
+    paragraphs: paragraphs.length,
+    missingParagraphs: missing.length,
+    tables,
+    images: drawings,
+    headings: headingNumber,
+    notes: notes.length,
+    conversionMessages: converted.messages,
+  });
 }
 
 await fs.mkdir(articlesRoot, {recursive: true});
+await fs.mkdir(downloadsRoot, {recursive: true});
 for (const plan of plans) {
+  await fs.mkdir(path.dirname(plan.outputPath), {recursive: true});
   await fs.writeFile(plan.articlePath, JSON.stringify(plan.article), 'utf8');
   await fs.writeFile(plan.outputPath, plan.page, 'utf8');
+  await fs.writeFile(plan.downloadPath, plan.sourceBuffer);
 }
 await fs.writeFile(path.join(siteRoot, 'document-conversion-report.json'), JSON.stringify({documents: report, allBodyParagraphsRetained: true, allTablesRetained: true, allImagesRetained: true}, null, 2) + '\n', 'utf8');
 console.log(`Converted ${report.length} Word documents into full website pages; retained all ${report.reduce((sum, document) => sum + document.paragraphs, 0)} body paragraphs, ${report.reduce((sum, document) => sum + document.tables, 0)} tables and ${report.reduce((sum, document) => sum + document.images, 0)} images.`);

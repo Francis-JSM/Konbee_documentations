@@ -1,13 +1,19 @@
 # Installed dependencies and generated website output
 /node_modules/
+/.next/
+/out/
 /build/
-/.docusaurus/
-/.cache-loader/
 /coverage/
+.source
 
 # Generated from the source DOCX files during start/build
-/src/data/articles/
-/docs/content-intelligence/*/*.mdx
+/data/articles/
+/public/downloads/
+/content/docs/extraction/*.mdx
+/content/docs/vision/*.mdx
+/content/docs/audio/*.mdx
+/content/docs/metrics/*.mdx
+/content/docs/reviews/*.mdx
 /document-conversion-report.json
 
 # Local migration records, duplicate copies and backups
@@ -28,3 +34,6 @@ Thumbs.db
 /.vscode/
 /.idea/
 *.log
+*.tsbuildinfo
+next-env.d.ts
+.vercel

@@ -1,0 +1,10 @@
+{
+  "title": "Vision Layer",
+  "pagesIndex": "../vision-layer",
+  "pages": [
+    "pipeline-guide",
+    "feature-reference",
+    "feature-calculations",
+    "improvement-proposals"
+  ]
+}

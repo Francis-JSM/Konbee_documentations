@@ -1,0 +1,11 @@
+{
+  "title": "Document Library",
+  "pages": [
+    "index",
+    "extraction",
+    "vision",
+    "audio",
+    "metrics",
+    "reviews"
+  ]
+}

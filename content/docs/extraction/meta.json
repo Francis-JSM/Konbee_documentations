@@ -1,0 +1,9 @@
+{
+  "title": "Extraction Layer",
+  "pagesIndex": "../extraction-layer",
+  "pages": [
+    "high-level-design",
+    "model-register",
+    "feature-specification"
+  ]
+}

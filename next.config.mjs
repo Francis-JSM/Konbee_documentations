@@ -1,0 +1,17 @@
+import { createMDX } from 'fumadocs-mdx/next';
+
+const withMDX = createMDX();
+
+/** @type {import('next').NextConfig} */
+const config = {
+  output: 'export',
+  reactStrictMode: true,
+  images: {
+    unoptimized: true,
+  },
+  turbopack: {
+    root: process.cwd(),
+  },
+};
+
+export default withMDX(config);
