@@ -1,0 +1,30 @@
+# Installed dependencies and generated website output
+/node_modules/
+/build/
+/.docusaurus/
+/.cache-loader/
+/coverage/
+
+# Generated from the source DOCX files during start/build
+/src/data/articles/
+/docs/content-intelligence/*/*.mdx
+/document-conversion-report.json
+
+# Local migration records, duplicate copies and backups
+/docs/content-intelligence/file-renames.csv
+/docs/content-intelligence/POST_TO_DOCUSAURUS.txt
+**/99-duplicates/
+/backups/
+*.bak
+*.tmp
+~$*.docx
+
+# Local settings, credentials, editor state and logs
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+/.vscode/
+/.idea/
+*.log
